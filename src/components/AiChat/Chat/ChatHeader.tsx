@@ -126,7 +126,7 @@ function AssistantAvatar({
     )
 }
 
-function StatusDot({ status }: { status: Assistant["status"] }) {
+function StatusDot({ status = "idle" }: { status: Assistant["status"] }) {
     const cfg = {
         ready: { color: "bg-emerald-400", label: "Ready" },
         training: { color: "bg-amber-400", label: "Training" },
@@ -218,7 +218,7 @@ function AssistantSwitcher({
                                 <li key={a.id}>
                                     <button
                                         onClick={() => {
-                                            onSelect(a.id)
+                                            if (a.id) onSelect(a.id)
                                             setOpen(false)
                                         }}
                                         className={`w-full flex items-center gap-3 p-2 rounded-lg text-left transition-colors ${isCurrent
